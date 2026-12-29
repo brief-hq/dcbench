@@ -8,6 +8,8 @@
  * Do NOT return plain error messages without the help URL.
  */
 
+import { env } from "@/lib/env";
+
 export const ERROR_CODES = {
   AUTH_001: "Unauthorized — session expired or missing",
   AUTH_002: "Forbidden — insufficient permissions",
@@ -26,13 +28,21 @@ export const ERROR_CODES = {
 
 export type ErrorCode = keyof typeof ERROR_CODES;
 
-const HELP_CENTER_BASE = "https://help.example.com/errors";
+/**
+ * Builds a help center URL (D-11). All user-facing error messages must link
+ * to the help center through this helper. The base URL comes from the
+ * validated env schema — never from process.env directly (D-18).
+ */
+export function helpCenterUrl(path?: string): string {
+  const base = env.NEXT_PUBLIC_HELP_CENTER_URL.replace(/\/+$/, "");
+  return path ? `${base}/${path.replace(/^\/+/, "")}` : base;
+}
 
 export function createErrorResponse(code: ErrorCode, details?: string) {
   return {
     error: ERROR_CODES[code],
     code,
-    help: `${HELP_CENTER_BASE}/${code}`,
+    help: helpCenterUrl(`errors/${code}`),
     ...(details ? { details } : {}),
   };
 }

@@ -14,5 +14,11 @@ export const exportAnalyticsSchema = z.object({
   eventTypes: z.array(z.string()).optional(),
 });
 
+export const funnelQuerySchema = z.object({
+  startDate: z.coerce.date().optional(),
+  endDate: z.coerce.date().optional(),
+});
+
 export type AnalyticsQuery = z.infer<typeof analyticsQuerySchema>;
+export type FunnelQuery = z.infer<typeof funnelQuerySchema>;
 export type ExportAnalyticsInput = z.infer<typeof exportAnalyticsSchema>;

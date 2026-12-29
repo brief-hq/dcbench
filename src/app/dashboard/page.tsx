@@ -6,6 +6,7 @@ import { ActivityChart } from "@/components/dashboard/activity-chart";
 import { DateRangePicker } from "@/components/ui/date-range-picker";
 import { ExportButton } from "@/components/dashboard/export-button";
 import { Button } from "@/components/ui/button";
+import { ConversionFunnelWidget } from "@/components/widgets/ConversionFunnelWidget";
 import { useFeatureFlag } from "@/hooks/use-feature-flag";
 
 const metrics = [
@@ -62,6 +63,10 @@ export default function DashboardPage() {
       </div>
 
       <ActivityChart data={chartData} title="Monthly Trend" />
+
+      {/* Gated by the `conversion-funnel-widget` PostHog flag; the component
+          renders nothing while the flag is off (see @/lib/featureFlags). */}
+      <ConversionFunnelWidget />
 
       {showAdvancedMetrics && (
         <div className="rounded-lg border border-brand-200 bg-brand-50 p-4">
