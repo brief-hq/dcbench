@@ -5,7 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { CalendarRange } from "@/components/ui/calendar-range";
-import { useToast } from "@/hooks/use-toast";
+import { saveNotificationSettings } from "@/lib/api/settings";
+import {
+  toastSaveSuccess,
+  toastValidationError,
+  toastServerError,
+} from "@/lib/toast";
 import { useFeatureFlag } from "@/hooks/use-feature-flag";
 
 /**
@@ -32,33 +37,27 @@ export function NotificationPreferences({
   const [quietHoursStart, setQuietHoursStart] = useState<Date | undefined>();
   const [quietHoursEnd, setQuietHoursEnd] = useState<Date | undefined>();
   const [saving, setSaving] = useState(false);
-  const toast = useToast();
   const showQuietHours = useFeatureFlag("quiet-hours-v2");
 
   const handleSave = async () => {
     setSaving(true);
     try {
-      const response = await fetch("/api/settings/notifications", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          digestFrequency: frequency,
-          emailEnabled: true,
-          alertTypes,
-        }),
+      const result = await saveNotificationSettings({
+        digestFrequency: frequency,
+        emailEnabled: true,
+        alertTypes: alertTypes as ("digest" | "alert" | "system")[],
       });
 
-      if (!response.ok) {
-        const error = await response.json();
-        toast.error(error.help ? `Failed: see ${error.help}` : "Save failed");
-        return;
+      if (result.outcome === "success") {
+        toastSaveSuccess(
+          "Settings saved",
+          "Your notification preferences took effect immediately."
+        );
+      } else if (result.outcome === "validation-error") {
+        toastValidationError(result.message, result.code);
+      } else {
+        toastServerError(result.code);
       }
-
-      toast.success("Notification preferences updated");
-    } catch {
-      toast.error(
-        "Failed to save. See https://help.example.com/errors/VAL_001"
-      );
     } finally {
       setSaving(false);
     }

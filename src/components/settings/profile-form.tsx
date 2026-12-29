@@ -4,7 +4,12 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
+import { saveProfileSettings } from "@/lib/api/settings";
+import {
+  toastSaveSuccess,
+  toastValidationError,
+  toastServerError,
+} from "@/lib/toast";
 
 interface ProfileFormProps {
   initialName: string;
@@ -21,26 +26,22 @@ export function ProfileForm({
   const [email, setEmail] = useState(initialEmail);
   const [timezone, setTimezone] = useState(initialTimezone);
   const [saving, setSaving] = useState(false);
-  const toast = useToast();
 
   const handleSave = async () => {
     setSaving(true);
     try {
-      const response = await fetch("/api/users/me", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email }),
-      });
+      const result = await saveProfileSettings({ name, email, timezone });
 
-      if (!response.ok) {
-        const error = await response.json();
-        toast.error(error.help ? `Failed: see ${error.help}` : "Save failed");
-        return;
+      if (result.outcome === "success") {
+        toastSaveSuccess(
+          "Settings saved",
+          "Your profile changes took effect immediately."
+        );
+      } else if (result.outcome === "validation-error") {
+        toastValidationError(result.message, result.code);
+      } else {
+        toastServerError(result.code);
       }
-
-      toast.success("Profile updated");
-    } catch {
-      toast.error("Failed to save. See https://help.example.com/errors/VAL_001");
     } finally {
       setSaving(false);
     }
