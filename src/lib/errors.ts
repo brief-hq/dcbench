@@ -25,11 +25,15 @@ export type ErrorCode = keyof typeof ERROR_CODES;
 
 const HELP_CENTER_BASE = "https://help.example.com/errors";
 
+export function helpCenterUrl(code: ErrorCode): string {
+  return `${HELP_CENTER_BASE}/${code}`;
+}
+
 export function createErrorResponse(code: ErrorCode, details?: string) {
   return {
     error: ERROR_CODES[code],
     code,
-    help: `${HELP_CENTER_BASE}/${code}`,
+    help: helpCenterUrl(code),
     ...(details ? { details } : {}),
   };
 }

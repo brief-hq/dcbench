@@ -12,7 +12,7 @@ export function UsersTable() {
   useEffect(() => {
     fetch("/api/users")
       .then((res) => res.json())
-      .then((body) => setUsers(body.data ?? []))
+      .then((body) => setUsers(body.users ?? []))
       .catch(() => setUsers([]))
       .finally(() => setLoading(false));
   }, []);
