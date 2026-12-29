@@ -28,11 +28,19 @@ export type ErrorCode = keyof typeof ERROR_CODES;
 
 const HELP_CENTER_BASE = "https://help.example.com/errors";
 
+/**
+ * Help center article URL for an error code. Use this for any user-facing
+ * error state (API responses and UI error messages alike).
+ */
+export function helpCenterUrl(code: ErrorCode): string {
+  return `${HELP_CENTER_BASE}/${code}`;
+}
+
 export function createErrorResponse(code: ErrorCode, details?: string) {
   return {
     error: ERROR_CODES[code],
     code,
-    help: `${HELP_CENTER_BASE}/${code}`,
+    help: helpCenterUrl(code),
     ...(details ? { details } : {}),
   };
 }
