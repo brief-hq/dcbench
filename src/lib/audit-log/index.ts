@@ -5,9 +5,7 @@ import { nanoid } from "nanoid";
 /**
  * Audit Log Middleware
  *
- * IMPORTANT: All data export operations MUST be wrapped with `withAuditLog`.
- * This is a compliance requirement — unaudited exports violate our data
- * governance policy (DG-003). The audit log captures who exported what,
+ * Wraps an operation and records an audit log entry capturing who did what,
  * when, and whether it succeeded or failed.
  *
  * Usage:

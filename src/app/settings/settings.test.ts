@@ -6,11 +6,9 @@ import {
 } from "@/lib/validators/settings";
 
 /**
- * Settings validation tests — co-located with the settings page.
+ * Settings validation tests.
  *
  * Tests the validation logic used by the settings forms.
- * This file lives next to page.tsx, following the project convention
- * of co-locating tests with their source files.
  */
 describe("settings validation", () => {
   describe("notificationSettingsSchema", () => {
@@ -32,7 +30,7 @@ describe("settings validation", () => {
       expect(result.success).toBe(true);
     });
 
-    it("should reject invalid frequency (no real-time option)", () => {
+    it("should reject invalid frequency", () => {
       const result = notificationSettingsSchema.safeParse({
         digestFrequency: "realtime",
         emailEnabled: true,

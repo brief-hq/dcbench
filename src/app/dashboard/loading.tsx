@@ -2,10 +2,6 @@ import { PulseLoader } from "@/components/ui/pulse-loader";
 
 /**
  * Dashboard loading state.
- *
- * Note: This still uses PulseLoader (deprecated). The settings page
- * has been migrated to ShimmerSkeleton — this page should be migrated
- * too, but hasn't been prioritized yet.
  */
 export default function DashboardLoading() {
   return (

@@ -1,10 +1,9 @@
 import { cn } from "@/lib/utils";
 
 /**
- * ShimmerSkeleton — the preferred loading placeholder component.
+ * ShimmerSkeleton — a loading placeholder component.
  *
- * Uses Tailwind's animation utilities for consistent styling.
- * For the older CSS keyframe approach, see PulseLoader (deprecated).
+ * Uses Tailwind's animation utilities for styling.
  */
 
 export interface ShimmerSkeletonProps {

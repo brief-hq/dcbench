@@ -4,12 +4,6 @@ import { toast as sonnerToast } from "sonner";
 
 /**
  * Toast notification hook — wraps sonner's toast API.
- *
- * CONVENTION: Use sonner for all toast notifications. Do NOT use
- * window.alert(), custom toast implementations, or other toast libraries.
- *
- * Toasts are ephemeral UI feedback only. Persistent notifications
- * use the async digest delivery system (see notifications table / ADR-007).
  */
 export function useToast() {
   return {

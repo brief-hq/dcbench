@@ -4,15 +4,6 @@ import { cn } from "@/lib/utils";
 
 /**
  * Button component with variant support.
- *
- * @convention
- *   - variant="primary" — use for mutation actions (create, update, delete, save)
- *   - variant="secondary" — use for read-only actions (view, filter, cancel, export preview)
- *   - variant="ghost" — use for tertiary/inline actions
- *   - variant="destructive" — use for dangerous mutations (delete account, remove team member)
- *
- * This convention is followed throughout the codebase. Consistency matters
- * for the design system and user expectations.
  */
 
 const buttonVariants = cva(

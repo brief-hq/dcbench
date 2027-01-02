@@ -3,9 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { PulseLoader, PulseLoaderDots } from "./pulse-loader";
 
 /**
- * Tests for PulseLoader — deprecated but still functional.
- * These tests verify the component still works as expected.
- * See shimmer-skeleton.test.tsx for the preferred loading component.
+ * Tests for PulseLoader.
  */
 describe("PulseLoader", () => {
   it("should render with default props", () => {

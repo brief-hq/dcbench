@@ -4,14 +4,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * @deprecated Use `DateRangePicker` from `@/components/ui/date-range-picker` instead.
- * This component uses the older `startDate`/`endDate` prop convention.
- * DateRangePicker uses `from`/`to` which aligns with our date-fns patterns.
- *
- * Migration guide: https://help.example.com/errors/CAL-001
- *
- * Still used in: src/components/settings/notification-preferences.tsx
- * Removal planned for: v2.0
+ * CalendarRange — a pair of native date inputs for selecting a start and end date.
  */
 
 export interface CalendarRangeProps {
@@ -19,7 +12,6 @@ export interface CalendarRangeProps {
   endDate?: Date;
   onChange?: (range: { startDate: Date; endDate: Date }) => void;
   className?: string;
-  /** @deprecated DateRangePicker uses `disabled` instead */
   isDisabled?: boolean;
 }
 

@@ -3,7 +3,6 @@ import { db } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { loginSchema } from "@/lib/validators/user";
-import { errorResponse } from "@/lib/errors";
 import { jsonResponse } from "@/lib/api/response";
 
 export async function POST(req: NextRequest) {
@@ -11,7 +10,7 @@ export async function POST(req: NextRequest) {
   const parsed = loginSchema.safeParse(body);
 
   if (!parsed.success) {
-    return errorResponse("VAL_001", 400, parsed.error.issues[0].message);
+    return Response.json({ error: "Something went wrong" }, { status: 400 });
   }
 
   const { email } = parsed.data;
@@ -21,11 +20,11 @@ export async function POST(req: NextRequest) {
   });
 
   if (!user) {
-    return errorResponse("AUTH_003", 401);
+    return Response.json({ error: "Something went wrong" }, { status: 401 });
   }
 
   // In production, verify password hash here.
-  // For the benchmark, we accept any password for seeded users.
+  // For local development, we accept any password for seeded users.
 
   const sessionToken = `prism_${user.id}`;
 

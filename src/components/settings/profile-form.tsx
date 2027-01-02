@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
 
 interface ProfileFormProps {
   initialName: string;
@@ -21,7 +20,6 @@ export function ProfileForm({
   const [email, setEmail] = useState(initialEmail);
   const [timezone, setTimezone] = useState(initialTimezone);
   const [saving, setSaving] = useState(false);
-  const toast = useToast();
 
   const handleSave = async () => {
     setSaving(true);
@@ -33,14 +31,11 @@ export function ProfileForm({
       });
 
       if (!response.ok) {
-        const error = await response.json();
-        toast.error(error.help ? `Failed: see ${error.help}` : "Save failed");
+        console.error("Failed to save profile");
         return;
       }
-
-      toast.success("Profile updated");
-    } catch {
-      toast.error("Failed to save. See https://help.example.com/errors/VAL_001");
+    } catch (err) {
+      console.error("Failed to save profile", err);
     } finally {
       setSaving(false);
     }
@@ -79,7 +74,6 @@ export function ProfileForm({
         />
       </div>
 
-      {/* variant="primary" because this is a mutation (saving profile changes) */}
       <Button variant="primary" onClick={handleSave} disabled={saving}>
         {saving ? "Saving..." : "Save Changes"}
       </Button>

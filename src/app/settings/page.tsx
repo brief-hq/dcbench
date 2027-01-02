@@ -1,6 +1,5 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { ProfileForm } from "@/components/settings/profile-form";
-import { NotificationPreferences } from "@/components/settings/notification-preferences";
 
 export default function SettingsPage() {
   return (
@@ -8,7 +7,7 @@ export default function SettingsPage() {
       <div>
         <h2 className="text-2xl font-bold text-gray-900">Settings</h2>
         <p className="text-sm text-gray-500">
-          Manage your account and notification preferences
+          Manage your account
         </p>
       </div>
 
@@ -24,21 +23,6 @@ export default function SettingsPage() {
             initialName="Sarah Chen"
             initialEmail="admin@acme.com"
             initialTimezone="America/Los_Angeles"
-          />
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Notifications</CardTitle>
-          <CardDescription>
-            Configure how and when you receive digest notifications.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <NotificationPreferences
-            initialFrequency="weekly"
-            initialAlertTypes={["digest", "alert"]}
           />
         </CardContent>
       </Card>

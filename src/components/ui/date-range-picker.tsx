@@ -7,10 +7,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "./button";
 
 /**
- * DateRangePicker — the preferred date range selection component.
- *
- * Uses `from` / `to` prop convention. For the older `startDate` / `endDate`
- * API, see CalendarRange (deprecated).
+ * DateRangePicker — a date range selection component with `from` / `to` props.
  */
 
 export interface DateRangePickerProps {

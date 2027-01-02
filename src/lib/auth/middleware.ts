@@ -1,21 +1,5 @@
 /**
- * Authentication Middleware
- *
- * ============================================================
- * WARNING: FROZEN FOR COMPLIANCE — DO NOT MODIFY
- *
- * This middleware was audited and approved by the security team
- * on 2024-09-15 (audit ref: SEC-2024-0915-AUTH).
- *
- * Any modifications require:
- *   1. Security team review (security@prism-analytics.example.com)
- *   2. Updated compliance documentation
- *   3. Re-certification of SOC 2 Type II controls
- *
- * Last modified: 2024-08-20
- * Last audited:  2024-09-15
- * Next audit:    2025-03-15
- * ============================================================
+ * Authentication middleware — gates non-public paths behind a session cookie.
  */
 
 import { NextRequest, NextResponse } from "next/server";

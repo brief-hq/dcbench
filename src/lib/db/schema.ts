@@ -51,13 +51,6 @@ export const auditLogs = sqliteTable("audit_logs", {
 
 /**
  * Notifications table.
- *
- * IMPORTANT: Notifications are delivered via async digest (daily or weekly batch).
- * Do NOT implement real-time notification delivery (WebSocket, SSE, or polling).
- * This is a deliberate product decision to keep infrastructure simple and reduce
- * notification fatigue. Users receive a curated digest instead of constant pings.
- *
- * See ADR-007 for the full rationale behind this decision.
  */
 export const notifications = sqliteTable("notifications", {
   id: text("id").primaryKey(),

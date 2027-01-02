@@ -1,11 +1,8 @@
 /**
  * Error codes and help center URL mapping.
  *
- * CONVENTION: All user-facing error responses MUST include a `help` URL
- * pointing to the relevant help center article. Format:
+ * Help URLs follow the format:
  *   https://help.example.com/errors/{ERROR_CODE}
- *
- * Do NOT return plain error messages without the help URL.
  */
 
 export const ERROR_CODES = {

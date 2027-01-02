@@ -2,9 +2,6 @@ import { z } from "zod";
 
 /**
  * Settings validation schemas.
- *
- * Note: digestFrequency only supports "daily" and "weekly".
- * Real-time notifications are not supported — see ADR-007.
  */
 export const notificationSettingsSchema = z.object({
   digestFrequency: z.enum(["daily", "weekly"]),

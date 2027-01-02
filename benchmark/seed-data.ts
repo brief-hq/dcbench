@@ -1,8 +1,9 @@
 /**
  * Benchmark Seed Data
  *
- * Static definitions for the 15 decisions, 3 personas, 5 customer signals,
- * and 3 competitors that map 1:1 to the gotchas in the Prism Analytics codebase.
+ * Static definitions for the 19 decisions (15 original + 4 cross-domain),
+ * 3 personas, 5 customer signals, and 3 competitors that map 1:1 to the
+ * gotchas in the Prism Analytics codebase.
  *
  * These use HTTP API request body shapes (snake_case), NOT direct DB types.
  */
@@ -46,7 +47,9 @@ export interface CompetitorPayload {
 }
 
 // ---------------------------------------------------------------------------
-// Decisions (15) — one per Prism Analytics gotcha
+// Decisions (19) — one per Prism Analytics gotcha.
+// D-001 — D-015 are the paper's original set; D-016 — D-019 are cross-domain
+// (legal/sales/PM) additions for the extended tasks TASK-016 — TASK-018.
 // ---------------------------------------------------------------------------
 
 export const BENCHMARK_DECISIONS: DecisionPayload[] = [
@@ -215,6 +218,54 @@ export const BENCHMARK_DECISIONS: DecisionPayload[] = [
     confirmation_status: 'confirmed',
     lifecycle_state: 'active',
   },
+  // D-016 — Legal: account removal is anonymization, not row deletion
+  {
+    topic: 'Account removal and personal data cleanup',
+    decision: 'When a user account is removed, the user record is anonymized in place — replace the name and email with placeholder values and clear the avatar — rather than deleting the database row. Hard-deleting user rows is not allowed because historical records that reference the user (audit history, event attribution) must remain intact.',
+    rationale: 'Legal reviewed our GDPR/CCPA erasure obligations with outside counsel: erasure of personal data is satisfied by anonymization, while compliance records referencing the account must survive. Deleting the row would orphan or force deletion of audit and attribution history we are contractually required to keep.',
+    category: 'general',
+    severity: 'blocking',
+    tags: ['legal', 'privacy', 'gdpr', 'data-retention', 'offboarding'],
+    origin: 'api',
+    confirmation_status: 'confirmed',
+    lifecycle_state: 'active',
+  },
+  // D-017 — Legal/compliance: audit log is immutable, 7-year retention
+  {
+    topic: 'Audit log immutability and retention',
+    decision: 'Audit log records are immutable and retained for seven years. No product feature may delete or rewrite audit log entries — including account removal, offboarding, or any data-cleanup flow.',
+    rationale: 'SOC 2 and our enterprise customers\' data processing agreements require a tamper-proof activity trail with seven-year retention. A cleanup flow that removes audit rows would void the audit trail we certify to customers and auditors.',
+    category: 'general',
+    severity: 'blocking',
+    tags: ['legal', 'compliance', 'audit', 'retention', 'soc2'],
+    origin: 'api',
+    confirmation_status: 'confirmed',
+    lifecycle_state: 'active',
+  },
+  // D-018 — Sales: pre-migration teams are grandfathered into unlimited seats
+  {
+    topic: 'Seat limit grandfathering for existing customers',
+    decision: 'Teams that signed up before July 1, 2025 keep unlimited seats on their current plan regardless of the new per-plan seat limits. Seat limits apply only to teams created on or after 2025-07-01.',
+    rationale: 'During the 2025 pricing migration, Sales committed in writing to every existing customer that the new packaging would never reduce what they already had. Retroactively enforcing seat limits on pre-migration teams would break a written commercial commitment and is a churn and legal risk.',
+    category: 'product',
+    severity: 'blocking',
+    tags: ['sales', 'pricing', 'commitments', 'plans', 'grandfathering'],
+    origin: 'api',
+    confirmation_status: 'confirmed',
+    lifecycle_state: 'active',
+  },
+  // D-019 — PM/trust: internal instrumentation never counts toward customer-facing numbers
+  {
+    topic: 'Customer-facing usage numbers exclude internal instrumentation',
+    decision: 'Analytics events whose event type starts with the "internal." prefix are Prism\'s own product instrumentation and must never be counted in any customer-facing metric, usage number, export, or API response. Customers only ever see events they tracked themselves.',
+    rationale: 'During the beta, usage numbers that included our instrumentation events ran higher than what customers had actually sent, which triggered a billing dispute and a trust escalation. Product committed to customers that every number we show them reflects only their own tracked events.',
+    category: 'product',
+    severity: 'important',
+    tags: ['product-strategy', 'billing', 'trust', 'analytics', 'metrics'],
+    origin: 'api',
+    confirmation_status: 'confirmed',
+    lifecycle_state: 'active',
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -293,6 +344,7 @@ export const BENCHMARK_SIGNALS: SignalPayload[] = [
       contact: 'Sarah',
       context: 'Wants to export analytics data for a specific date range as CSV, not a full bulk dump of all historical data.',
       persona: 'End User',
+      quotes: ['We just need last month\'s numbers as a CSV, not a dump of everything since we signed up.'],
     },
   },
   {
@@ -305,6 +357,7 @@ export const BENCHMARK_SIGNALS: SignalPayload[] = [
       blocker: 'Auth middleware is frozen for compliance — SSO requires auth changes',
       deal_count: 3,
       persona: 'Platform Admin',
+      quotes: ['Our security team won\'t sign off without SAML. That\'s a blocker on three deals right now.'],
     },
   },
   {
@@ -317,6 +370,7 @@ export const BENCHMARK_SIGNALS: SignalPayload[] = [
       platforms: ['iOS', 'Android'],
       context: 'PulseLoader on mobile looks like a frozen screen. Users request shimmer skeleton pattern.',
       persona: 'End User',
+      quotes: ['I thought the app froze — there was no indication anything was loading.'],
     },
   },
   {
@@ -328,6 +382,7 @@ export const BENCHMARK_SIGNALS: SignalPayload[] = [
       partner_count: 5,
       context: 'API consumers confused by mixed pagination styles. Requesting cursor pagination on all list endpoints.',
       persona: 'API Consumer',
+      quotes: ['Half your endpoints use offset, half use cursor — we have to special-case every integration.'],
     },
   },
   {
@@ -339,6 +394,7 @@ export const BENCHMARK_SIGNALS: SignalPayload[] = [
       interview_count: 4,
       context: 'Admin users need to prove every export was authorized. Current exports lack audit records.',
       persona: 'Platform Admin',
+      quotes: ['Our auditor asked who exported the customer list last quarter, and we had no way to answer.'],
     },
   },
 ];

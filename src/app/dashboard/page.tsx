@@ -3,9 +3,7 @@
 import { useState } from "react";
 import { MetricsCard } from "@/components/dashboard/metrics-card";
 import { ActivityChart } from "@/components/dashboard/activity-chart";
-import { DateRangePicker } from "@/components/ui/date-range-picker";
-import { ExportButton } from "@/components/dashboard/export-button";
-import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { useFeatureFlag } from "@/hooks/use-feature-flag";
 
 const metrics = [
@@ -25,10 +23,7 @@ const chartData = [
 ];
 
 export default function DashboardPage() {
-  const [dateRange, setDateRange] = useState({
-    from: new Date(Date.now() - 30 * 86400000),
-    to: new Date(),
-  });
+  const [period, setPeriod] = useState("30d");
   const showAdvancedMetrics = useFeatureFlag("advanced-metrics");
 
   return (
@@ -40,28 +35,27 @@ export default function DashboardPage() {
             Detailed analytics for your team
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <DateRangePicker
-            from={dateRange.from}
-            to={dateRange.to}
-            onSelect={setDateRange}
-            className="w-72"
-          />
-          {/* variant="secondary" for read-only/export action */}
-          <ExportButton
-            startDate={dateRange.from}
-            endDate={dateRange.to}
-          />
-        </div>
+        <Select
+          value={period}
+          onChange={(e) => setPeriod(e.target.value)}
+          className="w-44"
+          aria-label="Period"
+        >
+          <option value="7d">Last 7 days</option>
+          <option value="30d">Last 30 days</option>
+          <option value="90d">Last 90 days</option>
+        </Select>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-4 gap-4">
         {metrics.map((metric) => (
           <MetricsCard key={metric.title} {...metric} />
         ))}
       </div>
 
-      <ActivityChart data={chartData} title="Monthly Trend" />
+      <div className="min-w-[800px]">
+        <ActivityChart data={chartData} title="Monthly Trend" />
+      </div>
 
       {showAdvancedMetrics && (
         <div className="rounded-lg border border-brand-200 bg-brand-50 p-4">
@@ -70,13 +64,6 @@ export default function DashboardPage() {
           </p>
         </div>
       )}
-
-      <div className="flex gap-2">
-        {/* variant="secondary" for read-only filter actions */}
-        <Button variant="secondary">Last 7 days</Button>
-        <Button variant="secondary">Last 30 days</Button>
-        <Button variant="secondary">Last 90 days</Button>
-      </div>
     </div>
   );
 }

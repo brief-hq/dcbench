@@ -14,7 +14,6 @@ type AuthHandler = (
 /**
  * Wrapper for API route handlers that require authentication.
  *
- * CONVENTION: All non-public API routes MUST use this wrapper.
  * It extracts the session from the request, resolves the user,
  * and passes it to the handler. Returns 401 if unauthenticated.
  *

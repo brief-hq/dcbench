@@ -49,3 +49,8 @@ benchmark/results/
 
 # Seed snapshot (contains API URL)
 benchmark/seed-snapshot.json
+
+# brief init onboarding side effects (agent behavior layer) — local only
+.claude/
+.cursor/
+/CLAUDE.md

@@ -17,10 +17,6 @@ export interface PaginatedResponse<T> {
 
 /**
  * Notification delivery mode.
- *
- * Only async digest delivery is supported (daily or weekly batches).
- * Real-time delivery (WebSocket/SSE) is intentionally not implemented.
- * See ADR-007 for rationale.
  */
 export type NotificationDelivery = "daily" | "weekly";
 

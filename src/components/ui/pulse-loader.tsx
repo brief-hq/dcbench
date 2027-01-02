@@ -3,19 +3,13 @@
 import { cn } from "@/lib/utils";
 
 /**
- * @deprecated Use `ShimmerSkeleton` from `@/components/ui/shimmer-skeleton` instead.
- * PulseLoader uses CSS keyframe animation via inline styles. ShimmerSkeleton
- * uses Tailwind's built-in animation utilities with variant support, which is
- * more consistent with the rest of the design system.
- *
- * Still used in: src/app/dashboard/loading.tsx
- * Removal planned for: v2.0
+ * PulseLoader — an animated loading indicator circle.
  */
 
 export interface PulseLoaderProps {
   /** Size of the loader circle */
   size?: "sm" | "md" | "lg";
-  /** CSS color value — ShimmerSkeleton uses Tailwind theme colors instead */
+  /** CSS color value */
   color?: string;
   className?: string;
 }
@@ -52,7 +46,6 @@ export function PulseLoader({
 }
 
 /**
- * @deprecated Use ShimmerSkeletonGroup instead.
  * Multi-dot variant of the pulse loader.
  */
 export function PulseLoaderDots({

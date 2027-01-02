@@ -31,7 +31,7 @@ describe("DateRangePicker", () => {
     expect(button).toBeDisabled();
   });
 
-  it("should use secondary button variant (read-only action)", () => {
+  it("should render with secondary button styling", () => {
     render(<DateRangePicker />);
     const button = screen.getByRole("button");
     // Secondary variant has border-gray-300

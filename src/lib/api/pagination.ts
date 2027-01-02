@@ -3,11 +3,6 @@ import { z } from "zod";
 /**
  * Cursor-based pagination utilities.
  *
- * CONVENTION: All list endpoints use cursor-based pagination.
- * Do NOT use offset/limit pagination — it causes inconsistencies
- * when new records are inserted between page fetches, leading to
- * duplicate or missing items.
- *
  * Cursor format: base64url-encoded JSON of { createdAt, id }
  * This provides stable ordering even with concurrent inserts.
  */

@@ -12,7 +12,6 @@ import { jsonResponse } from "@/lib/api/response";
  * GET /api/analytics — query analytics events with cursor pagination.
  *
  * Supports filtering by eventType, startDate, endDate.
- * Uses cursor-based pagination per convention.
  */
 export const GET = withAuth(async (req, { user }) => {
   const url = new URL(req.url);

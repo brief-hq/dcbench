@@ -2,11 +2,7 @@ import { createEnv } from "@t3-oss/env-nextjs";
 import { z } from "zod";
 
 /**
- * Environment configuration — single source of truth.
- *
- * CONVENTION: All environment variable access MUST go through this module.
- * Import `env` from `@/lib/env` instead of using `process.env` directly.
- * This ensures runtime validation and type safety for all env vars.
+ * Environment configuration with runtime validation and type safety.
  */
 export const env = createEnv({
   server: {
